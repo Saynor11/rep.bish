@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>report.bish</title>
+    <style>
+    .popup {
+      display: none; 
+      position: fixed; 
+      z-index: 2000; 
+      left: 0; top: 0; 
+      width: 100%; height: 100%; 
+      background-color: #656263; 
+      backdrop-filter: blur(4px);
+    }
+    .popup-content {
+      background-color: white; 
+      margin: 15% auto; 
+      padding: 20px; 
+      border-radius: 10px; 
+      width: 80%; 
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+    .close-popup {
+      float: right; 
+      font-size: 28px; 
+      font-weight: bold; 
+      cursor: pointer; 
+      color: #333;
+    }
+    .close-popup:hover {
+      color: black;
+    }
+    .hamburger {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 30px;
+      height: 25px;
+      cursor: pointer;
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hamburger div {
+      height: 4px;
+      background-color: black;
+      border-radius: 2px;
+    }
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      z-index: 1000;
+    }
+    .side-menu {
+      position: fixed;
+      top: 0; left: 0;
+      width: 50%;
+      height: 100%;
+      background-color: #DAF1DE;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+      padding: 20px;
+      box-sizing: border-box;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      z-index: 1002;
+      overflow-y: auto;
+    }
+    .side-menu.open {
+      transform: translateX(0);
+    }
+    .close-btn {
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .side-menu ul {
+      list-style: none;
+      padding: 0;
+    }
+    .side-menu li {
+      padding: 10px 0;
+      border-bottom: 1px solid #ccc;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .side-menu li:hover {
+      background-color: #ddd;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #8EB69B no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+    }
+    h1 {
+      margin-top: 70px;
+      font-size: 24px;
+      background-color:#DAF1DE;
+      color: black;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    button {
+      margin-bottom: 100px;
+      padding: 10px 20px;
+      background-color: #163832;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #666;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 80%;
+      color: black;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      animation: fadeIn 0.3s ease;
+    }
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: black;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .telegram-button {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.2s;
+      z-index: 3000;
+    }
+    .telegram-button:hover {
+      transform: scale(1.1);
+    }
+    .telegram-button img {
+      width: 50px;
+      height: 50px;
+    }
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+}
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  padding: 0 60px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1001;
+}
+.site-logo {
+  height: 60px;
+  width: 60px;
+  border-radius: 20px;
+  margin-right: 20px;
+}
+
+.site-name {
+  font-size: 20px;
+  font-weight: bold;
+  color: black;
+}
+
+    </style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="hamburger" id="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  <img src="https://i.ibb.co/HDvytY1k/IMG-20250811-163859.jpg" alt="Логотип" class="site-logo">
+  <span class="site-name">report.bish</span>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<nav class="side-menu" id="sideMenu">
+  <div class="close-btn" id="closeBtn">&times;</div>
+  <ul>
+    <li id="how">Куда и как подать жалобу?</li>
+    <li id="tulpar">Жалоба на автобус?</li>
+    <li id="option3">Опция 3</li>
+  </ul>
+</nav>
+
+<h1>Добро пожаловать на rep.bish!</h1>
+
+<button id="descBtn"><span>описание</span></button>
+
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <span id="closePopup" class="close-popup">&times;</span>
+    <p id="popupText">Текст появится здесь</p>
+  </div>
+</div>
+
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Описание сайта</h2>
+    <p>Этот сайт создан для того, чтобы пользователи могли отправлять жалобы на неровные дороги или проблемы в городе в общем. Сайт все еще находится в стадии разработки и в случае ошибок или проблем просим вас сообщить о них в телеграмм.</p>
+    <p>Так же вы можете найти и подать жалобы уже в существующие органы, они уже доступны, для просмотра нажмите на три полоски слева в углу. Эти службы уже проверены и у вас не должно возникнуть проблем.</p>
+    <p>Цель сайта — всеобщими усилиями достичь результата, показать проблему и улучшить город, для этого нужно собрать голоса на одну и ту же проблему и путем голоса толпы в конце добиться результатов.</p>
+  </div>
+</div>
+
+<a href="https://t.me/umneishyi" target="_blank" class="telegram-button">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/1200px-Telegram_logo.svg.png" alt="Telegram">
+</a>
+
+<script>
+const modal = document.getElementById("myModal");
+const btn = document.getElementById("descBtn");
+const span = document.getElementsByClassName("close")[0];
+const popup = document.getElementById('popup');
+const popupText = document.getElementById('popupText');
+const closePopup = document.getElementById('closePopup');
+
+btn.onclick = function() {
+  modal.style.display = "block";
+}
+span.onclick = function() {
+  modal.style.display = "none";
+}
+closePopup.onclick = function() {
+  popup.style.display = 'none';
+}
+
+document.getElementById('how').addEventListener('click', () => {
+  showPopup('жалобу можно подать туда же где поддержка, то есть в телеграмм. Жалоба будет рассмотрена, в случае если она и в правду важная то она будет выпущена в телеграмм канал, если этот пост наберет определенное кол-во поддержки то она будет выпущена в соц.сети. При наборе больших оборотов, постараемся донести проблему до мэрии города, и опубликовать на новостных каналах ');
+});
+document.getElementById('tulpar').addEventListener('click', () => {
+  showPopup(
+    'Для подачи жалобы на водителя общественного транспорта нажмиье "перейти", вы автоматически перейдете на оффициальный сайт Тулпар, дальше заполните ячейки и вашу жалобу рассмотрят.<br><br><a href="https://www.tulpar-card.kg/feedback/complaint/" target="_blank" style="display:inline-block;padding:8px 15px;background:#444;color:#fff;border-radius:5px;text-decoration:none;">Перейти</a>'
+  );
+});
+
+document.getElementById('option3').addEventListener('click', () => {
+  showPopup(
+    'Это описание для Опция 3.<br><br><a href="https://site3.com" target="_blank" style="display:inline-block;padding:8px 15px;background:#444;color:#fff;border-radius:5px;text-decoration:none;">Перейти</a>'
+  );
+});
+
+function showPopup(message) {
+  popupText.innerHTML = message; // теперь можно вставлять HTML с кнопками
+  popup.style.display = 'block';
+}
+
+// один общий обработчик кликов
+window.addEventListener('click', function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+  if (event.target === popup) {
+    popup.style.display = 'none';
+  }
+});
+
+// бургер-меню
+const hamburger = document.getElementById('hamburger');
+const sideMenu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+const closeBtn = document.getElementById('closeBtn');
+
+hamburger.addEventListener('click', () => {
+  sideMenu.classList.add('open');
+  overlay.style.display = 'block';
+});
+closeBtn.addEventListener('click', () => {
+  sideMenu.classList.remove('open');
+  overlay.style.display = 'none';
+});
+overlay.addEventListener('click', () => {
+  sideMenu.classList.remove('open');
+  overlay.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
